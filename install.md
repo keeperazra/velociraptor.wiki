@@ -40,7 +40,7 @@ dpkg -i velociraptor_0.5.3_server.deb
 2. Copy the `client.config.yaml` file from the server and place it at `C:Program Files\Velociraptor\Velociraptor.config.yaml`
     * This may need to be done during the install process if the installer reports an issue with starting the service!
 
-### Install on Centos7 as a service
+### Install on Centos7 or Vyos as a service
 We can't install a .deb file on Cent without messing around and doing a whole lot of unnecessary stuff. Instead, all we really need to do is put the two files (`velociraptor` executable and `client.config.yaml`) on the client, and have something run it on startup.
 
 Using the ubuntu install as a guide, all we need is:
