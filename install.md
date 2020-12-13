@@ -39,3 +39,13 @@ dpkg -i velociraptor_0.5.3_server.deb
 1. On windows: Download and install `https://github.com/Velocidex/velociraptor/releases/download/v0.5.3/velociraptor-v0.5.3-windows-amd64.msi`
 2. Copy the `client.config.yaml` file from the server and place it at `C:Program Files\Velociraptor\Velociraptor.config.yaml`
     * This may need to be done during the install process if the installer reports an issue with starting the service!
+
+### Install on Centos7 as a service
+We can't install a .deb file on Cent without messing around and doing a whole lot of unnecessary stuff. Instead, all we really need to do is put the two files (`velociraptor` executable and `client.config.yaml`) on the client, and have something run it on startup.
+
+Using the ubuntu install as a guide, all we need is:
+1. /usr/local/bin/velociraptor_client
+2. /etc/velociraptor/client.config.yaml
+3. [/etc/systemd/system/velociraptor_client.service](https://github.com/keeperazra/velociraptor/blob/main/velociraptor_client.service)
+4. systemctl start velociraptor_client
+5. systemctl enable velociratpor_client
